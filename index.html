@@ -8,43 +8,57 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'El Messiri', sans-serif !important; }
         body { background: #000; overflow: hidden; }
         #game-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 1; }
+        
         #prediction-panel {
-            position: fixed; top: 5px; left: 50%; transform: translateX(-50%);
-            width: 96%; max-width: 380px; 
-            background: rgba(255, 255, 255, 0.98);
-            border-radius: 8px; padding: 6px 10px; z-index: 10000;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-            text-align: center; border-bottom: 4px solid #ce93d8;
+            position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+            width: 94%; max-width: 380px; 
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-radius: 15px; padding: 12px; z-index: 10000;
+            box-shadow: 0 10px 40px rgba(156, 39, 176, 0.5);
+            text-align: center; border: 2px solid #ce93d8;
         }
-        .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-        .title-pill { background: linear-gradient(90deg, #6a1b9a, #9c27b0); color: #fff; padding: 2px 12px; border-radius: 5px; font-size: 10px; font-weight: 700; }
-        .per-info { font-size: 11px; font-weight: bold; color: #4a148c; background: #f3e5f5; padding: 1px 6px; border-radius: 4px; border: 1px solid #e1bee7; }
-        .grid-3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; margin-bottom: 6px; }
-        input { width: 100%; padding: 0 4px; border-radius: 4px; border: 1.5px solid #ce93d8; text-align: center; font-size: 14px; font-weight: bold; height: 26px; color: #4a148c; outline: none; }
-        .res-row { display: grid; grid-template-columns: 1.1fr 0.9fr 1.4fr; gap: 6px; background: #f8f1f9; padding: 6px; border-radius: 6px; align-items: center; }
-        #next-bet { font-size: 20px; font-weight: 900; }
-        .btn { padding: 6px; border: none; border-radius: 4px; font-size: 10px; font-weight: bold; color: #fff; cursor: pointer; text-transform: uppercase; }
-        #startBtn { background: #4a148c; grid-column: span 2; margin-bottom: 3px; }
+        .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .title-pill { background: linear-gradient(90deg, #4a148c, #9c27b0); color: #fff; padding: 5px 18px; border-radius: 25px; font-size: 11px; font-weight: 800; box-shadow: 0 0 15px rgba(156, 39, 176, 0.4); }
+        .per-info { font-size: 12px; font-weight: bold; color: #4a148c; background: #f3e5f5; padding: 3px 12px; border-radius: 8px; border: 1px solid #e1bee7; }
+        
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .input-box { width: 100%; padding: 6px; border-radius: 8px; border: 2px solid #e1bee7; text-align: center; font-size: 15px; font-weight: bold; color: #4a148c; outline: none; transition: 0.3s; }
+        .input-box:focus { border-color: #9c27b0; box-shadow: 0 0 8px rgba(156, 39, 176, 0.2); }
+
+        .res-row { display: grid; grid-template-columns: 1.2fr 0.8fr 1.2fr; gap: 10px; background: #fdf7ff; padding: 12px; border-radius: 12px; align-items: center; border: 1px solid #f3e5f5; }
+        #next-bet { font-size: 24px; font-weight: 900; letter-spacing: 1px; }
+        #confidence-bar { font-size: 10px; font-weight: bold; color: #9c27b0; margin-top: 4px; display: block; }
+        
+        .btn { padding: 10px; border: none; border-radius: 8px; font-size: 12px; font-weight: bold; color: #fff; cursor: pointer; text-transform: uppercase; width: 100%; transition: 0.2s; }
+        #startBtn { background: #4a148c; margin-bottom: 5px; box-shadow: 0 4px 15px rgba(74, 20, 140, 0.3); }
+        #startBtn.active { background: #1b5e20; }
     </style>
 </head>
 <body>
     <iframe src="https://jalwagame.com" id="game-bg"></iframe>
+    
     <div id="prediction-panel">
         <div class="header-row">
             <div class="title-pill">MADARA ASURA ENGINE V6</div>
             <div class="per-info" id="perShow">PERIOD: ----</div>
         </div>
+        
         <div class="grid-3">
-            <div><input type="number" id="walletInp" value="0"></div>
-            <div><input type="number" id="baseInp" value="10"></div>
-            <div><input type="text" id="mulVal" value="2"></div>
+            <div><label style="font-size:9px; font-weight:900; color:#4a148c">WALLET</label><input type="number" id="walletInp" class="input-box" value="0"></div>
+            <div><label style="font-size:9px; font-weight:900; color:#4a148c">BASE</label><input type="number" id="baseInp" class="input-box" value="10"></div>
+            <div><label style="font-size:9px; font-weight:900; color:#4a148c">MULTIPLY</label><input type="text" id="mulVal" class="input-box" value="2"></div>
         </div>
+
         <div class="res-row">
-            <div class="res-item"><span id="next-bet">READY</span></div>
-            <div class="res-item"><span id="bet-amt">₹0</span></div>
-            <div class="btn-row">
-                <button class="btn" id="startBtn" onclick="startEngine()">START ENGINE</button>
-                <button class="btn" style="background:#757575" onclick="stopEngine()">STOP</button>
+            <div class="res-item">
+                <span id="next-bet">READY</span>
+                <span id="confidence-bar">CONF: 0%</span>
+            </div>
+            <div class="res-item"><span id="bet-amt" style="font-size:18px; font-weight:800; color:#4a148c">₹0</span></div>
+            <div class="btn-group">
+                <button class="btn" id="startBtn" onclick="toggleEngine()">START ENGINE</button>
+                <button class="btn" style="background:#616161" onclick="location.reload()">RESET</button>
             </div>
         </div>
     </div>
@@ -61,36 +75,61 @@
             } catch(e) { return null; }
         }
 
+        // ==========================================
+        //       ASURA V6 TAKADA LOGIC (UPDATED)
+        // ==========================================
         function calculateAsuraV6(history) {
-            if (!history || history.length < 40) return { decision: Math.random() > 0.5 ? "B" : "S" };
+            if (!history || history.length < 40) return { decision: Math.random() > 0.5 ? "BIG" : "SMALL", confidence: 0 };
+
             const types = history.map(h => getType(parseInt(h.number))).reverse();
             const data = types.slice(-60);
             let score = 0;
 
-            // Markov Logic
             let order2 = {};
             for (let i = 2; i < data.length; i++) {
                 let state = data[i-2] + "_" + data[i-1];
                 if (!order2[state]) order2[state] = { BIG: 0, SMALL: 0 };
                 order2[state][data[i]]++;
             }
+
             let currentState = data[data.length-2] + "_" + data[data.length-1];
+            let markovBIG = 0.5, markovSMALL = 0.5;
+
             if (order2[currentState]) {
                 let total = order2[currentState].BIG + order2[currentState].SMALL;
-                score += (order2[currentState].SMALL / total) - (order2[currentState].BIG / total);
+                markovBIG = order2[currentState].BIG / total;
+                markovSMALL = order2[currentState].SMALL / total;
+            }
+            let markovWeight = Math.abs(markovBIG - markovSMALL) * 10;
+            score += (markovSMALL - markovBIG) * markovWeight;
+
+            let last15 = data.slice(-15);
+            let drift = last15.filter(x => x === "SMALL").length - last15.filter(x => x === "BIG").length;
+            score += drift * 0.7;
+
+            let switches = 0;
+            for (let i = 1; i < last15.length; i++) { if (last15[i] !== last15[i-1]) switches++; }
+            let volatility = switches / last15.length;
+
+            if (volatility < 0.35) score *= 1.3;
+            else if (volatility > 0.65) score *= 0.7;
+
+            let streak = 1;
+            for (let i = data.length-1; i > 0; i--) { if (data[i] === data[i-1]) streak++; else break; }
+            if (streak >= 4) {
+                if (data[data.length-1] === "BIG") score += 3;
+                else score -= 3;
             }
 
-            // Drift & Momentum
-            let last15 = data.slice(-15);
-            score += (last15.filter(x => x === "SMALL").length - last15.filter(x => x === "BIG").length) * 0.7;
-
-            // Pressure Balance
             let bigCount = data.filter(x => x === "BIG").length;
             let pressure = (bigCount - (data.length - bigCount)) / data.length;
             score -= pressure * 5;
 
             let probSMALL = 1 / (1 + Math.exp(-score / 6));
-            return { decision: probSMALL > 0.5 ? "S" : "B" };
+            let decision = probSMALL > 0.5 ? "SMALL" : "BIG";
+            let confidence = Math.abs(probSMALL - 0.5) * 200;
+
+            return { decision, confidence };
         }
 
         async function engine() {
@@ -102,11 +141,9 @@
             const wInp = document.getElementById('walletInp');
 
             if(latest.issueNumber !== lastId) {
-                // Update Wallet and Martingale
                 if(lastId !== "") {
-                    const actual = getType(parseInt(latest.number));
-                    const predFull = (prediction === "S") ? "SMALL" : "BIG";
-                    if(predFull === actual) {
+                    const actualType = getType(parseInt(latest.number));
+                    if(prediction === actualType) {
                         wInp.value = (parseFloat(wInp.value) + (currentAmt * 0.98)).toFixed(2);
                         currentAmt = parseFloat(document.getElementById('baseInp').value);
                     } else {
@@ -116,28 +153,37 @@
                 }
 
                 lastId = latest.issueNumber;
-                document.getElementById('perShow').innerText = "PERIOD: " + (BigInt(lastId) + 1n).toString().slice(-4);
+                document.getElementById('perShow').innerText = "P: " + (BigInt(lastId) + 1n).toString().slice(-4);
                 
                 const res = calculateAsuraV6(history);
                 prediction = res.decision; 
 
                 const nextBetEl = document.getElementById('next-bet');
-                nextBetEl.innerText = (prediction === "S" ? "SMALL" : "BIG");
-                nextBetEl.style.color = prediction === "S" ? "#00d2ff" : "#ff8c00";
+                nextBetEl.innerText = prediction;
+                nextBetEl.style.color = prediction === "SMALL" ? "#2196F3" : "#FF9800";
+                document.getElementById('confidence-bar').innerText = "CONF: " + Math.round(res.confidence) + "%";
                 
                 if(currentAmt === 0) currentAmt = parseFloat(document.getElementById('baseInp').value);
-                document.getElementById('bet-amt').innerText = "₹" + Math.floor(currentAmt);
+                let finalAmt = Math.floor(currentAmt);
+                document.getElementById('bet-amt').innerText = "₹" + finalAmt;
 
-                // JAVA BRIDGE CALL
-                if(window.Android) {
-                    window.Android.autoPlaceBet(nextBetEl.innerText, Math.floor(currentAmt).toString());
-                }
+                // JAVA BRIDGE TRIGGER
+                setTimeout(() => {
+                    if(window.Android && running) {
+                        window.Android.autoPlaceBet(prediction, finalAmt.toString());
+                    }
+                }, 4000); 
             }
-            setTimeout(engine, 3000);
+            setTimeout(engine, 2000);
         }
 
-        function startEngine() { running = true; engine(); document.getElementById('startBtn').innerText = "ENGINE ACTIVE"; }
-        function stopEngine() { running = false; document.getElementById('startBtn').innerText = "START ENGINE"; }
+        function toggleEngine() {
+            running = !running;
+            const btn = document.getElementById('startBtn');
+            btn.innerText = running ? "ENGINE ACTIVE" : "START ENGINE";
+            btn.classList.toggle('active', running);
+            if(running) engine();
+        }
     </script>
 </body>
 </html>
